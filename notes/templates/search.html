@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+
+    <style>
+        body { font-family: Arial; background:#f6f7f9; }
+        .container { max-width:900px; margin:auto; padding:40px; }
+
+        .card {
+            background:white;
+            padding:20px;
+            margin-bottom:15px;
+            border-radius:10px;
+        }
+
+        mark {
+            background: yellow;
+        }
+
+        a {
+            color:#ff5a1f;
+            text-decoration:none;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Search Results</h1>
+
+    <form method="GET" action="/search/">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search notes...">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    {% if results %}
+
+        {% for note in results %}
+            <div class="card">
+
+                <h2>{{ note.title }}</h2>
+
+                <p>{{ note.preview }}</p>
+
+                <a href="/note/{{ note.id }}/">Read More →</a>
+
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <p>No results found for "{{ query }}"</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

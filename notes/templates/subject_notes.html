@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject.name }} Notes - SwipeCode</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f6f7f9;
+            color: #111;
+        }
+
+        /* NAV */
+        nav {
+            background: white;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 500;
+            margin-right: 15px;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 40px 60px;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header h1 {
+            font-size: 34px;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* NOTES LIST */
+        .container {
+            padding: 40px 60px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            background: #ff5a1f;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .btn.secondary {
+            background: #444;
+        }
+
+        /* EMPTY STATE */
+        .empty {
+            text-align: center;
+            padding: 50px;
+            color: #777;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div><b>SwipeCode Notes</b></div>
+
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'subject_list' %}">Subjects</a>
+        <a href="{% url 'search_notes' %}">Search</a>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>{{ subject.name }} Notes 📘</h1>
+    <p>All notes available under this subject</p>
+</div>
+
+<!-- NOTES -->
+<div class="container">
+
+    {% for note in notes %}
+    <div class="card">
+
+        <div>
+            <h3>{{ note.title }}</h3>
+        </div>
+
+        <div>
+            <a href="{% url 'note_detail' note.id %}" class="btn">
+                View
+            </a>
+
+            <a href="{% url 'download_pdf' note.id %}" class="btn secondary">
+                PDF
+            </a>
+        </div>
+
+    </div>
+
+    {% empty %}
+    <div class="empty">
+        <h2>No notes found for this subject</h2>
+        <p>Try adding some notes in admin panel.</p>
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 SwipeCode with AmosGodiso
+</footer>
+
+</body>
+</html>

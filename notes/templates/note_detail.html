@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ note.title }} - SwipeCode Docs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+}
+
+body{
+    background:#f6f7f9;
+    color:#111;
+    display:flex;
+    scroll-behavior:smooth;
+}
+
+/* =========================
+   SIDEBAR (MDN STYLE)
+========================= */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:#ffffff;
+    border-right:1px solid #e5e5e5;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.sidebar h2{
+    font-size:16px;
+    margin-bottom:15px;
+    color:#ff5a1f;
+}
+
+.sidebar a{
+    display:block;
+    padding:8px 10px;
+    margin-bottom:5px;
+    text-decoration:none;
+    color:#333;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.2s;
+}
+
+.sidebar a:hover{
+    background:#f1f1f1;
+    color:#ff5a1f;
+}
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.main{
+    margin-left:260px;
+    width:100%;
+    padding:40px;
+}
+
+/* HEADER */
+.header{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    border:1px solid #e5e5e5;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.header h1{
+    font-size:28px;
+}
+
+/* CONTENT */
+.content{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    border:1px solid #e5e5e5;
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* =========================
+   MDN HEADINGS
+========================= */
+
+.content h1,
+.content h2,
+.content h3{
+    margin-top:30px;
+    scroll-margin-top:100px;
+}
+
+.content h2{
+    border-left:4px solid #ff5a1f;
+    padding-left:10px;
+    padding-top:5px;
+}
+
+/* PARAGRAPH */
+.content p{
+    margin:10px 0;
+}
+
+/* LINKS */
+.content a{
+    color:#0066cc;
+}
+
+/* BLOCKQUOTE */
+blockquote{
+    border-left:4px solid #ff5a1f;
+    padding-left:12px;
+    margin:15px 0;
+    color:#555;
+}
+
+/* =========================
+   BASE CODE BLOCK
+========================= */
+
+pre{
+    background:#0d1117;
+    color:#f8f8f2;
+    padding:18px;
+    border-radius:10px;
+    overflow-x:auto;
+    margin:20px 0;
+    font-family:Consolas, monospace;
+    font-size:14px;
+    border-left:5px solid #ff5a1f;
+}
+
+code{
+    font-family:Consolas, monospace;
+    background:#f1f1f1;
+    padding:2px 5px;
+    border-radius:4px;
+}
+
+/* =========================
+   PYGMENTS FULL FIX (MDN STYLE)
+========================= */
+
+.codehilite {
+    background: #0d1117;
+    border-radius: 10px;
+    padding: 18px;
+    overflow-x: auto;
+}
+
+/* Keywords */
+.codehilite .k { color: #ff7b72; }
+
+/* Strings */
+.codehilite .s { color: #a5d6ff; }
+
+/* Comments */
+.codehilite .c { color: #8b949e; font-style: italic; }
+
+/* Names */
+.codehilite .n { color: #f8f8f2; }
+
+/* Operators */
+.codehilite .o { color: #ff7b72; }
+
+/* HTML tags */
+.codehilite .nt { color: #7ee787; }
+
+/* safety fallback for weird tokens */
+.codehilite span {
+    color: inherit;
+}
+
+/* ensure inner pre doesn't override styling */
+.codehilite pre {
+    background: transparent !important;
+    color: inherit !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+}
+
+table, th, td{
+    border:1px solid #ddd;
+}
+
+th, td{
+    padding:10px;
+    text-align:left;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+    .sidebar{
+        display:none;
+    }
+
+    .main{
+        margin-left:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+<div class="sidebar">
+
+    <h2>📘 Contents</h2>
+
+    <a href="#introduction">Introduction</a>
+    <a href="#overview">Overview</a>
+    <a href="#examples">Examples</a>
+    <a href="#syntax">Syntax</a>
+    <a href="#summary">Summary</a>
+
+</div>
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+<div class="main">
+
+    <div class="header">
+        <h1>{{ note.title }}</h1>
+        <a href="{% url 'download_pdf' note.id %}" style="color:#ff5a1f;">⬇ Download PDF</a>
+    </div>
+
+    <div class="content">
+
+        {{ content|safe }}
+
+    </div>
+
+</div>
+
+</body>
+</html>

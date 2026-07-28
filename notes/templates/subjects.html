@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects - SwipeCode Notes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f6f7f9;
+            color: #111;
+        }
+
+        /* NAV */
+        nav {
+            background: white;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 500;
+            margin-right: 15px;
+        }
+
+        /* PAGE HEADER */
+        .header {
+            padding: 40px 60px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+        }
+
+        .header p {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* GRID */
+        .grid {
+            padding: 20px 60px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #ff5a1f;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div><b>SwipeCode Notes</b></div>
+
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'subject_list' %}">Subjects</a>
+        <a href="{% url 'search_notes' %}">Search</a>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>All Subjects 📚</h1>
+    <p>Browse all available programming subjects and start learning.</p>
+</div>
+
+<!-- SUBJECT GRID -->
+<div class="grid">
+
+    {% for subject in subjects %}
+    <div class="card">
+
+        {% if subject.name == "HTML" %}
+            <i class="fa-brands fa-html5" style="color:#e34c26;"></i>
+        {% elif subject.name == "CSS" %}
+            <i class="fa-brands fa-css3-alt" style="color:#264de4;"></i>
+        {% elif subject.name == "JavaScript" %}
+            <i class="fa-brands fa-js" style="color:#f0db4f;"></i>
+        {% elif subject.name == "Python" %}
+            <i class="fa-brands fa-python" style="color:#3776ab;"></i>
+        {% elif subject.name == "Java" %}
+            <i class="fa-brands fa-java" style="color:#f89820;"></i>
+        {% else %}
+            <i class="fa fa-code" style="color:#ff5a1f;"></i>
+        {% endif %}
+
+        <h3>{{ subject.name }}</h3>
+
+        <a href="{% url 'subject_notes' subject.id %}" class="btn">
+            Open Notes
+        </a>
+
+    </div>
+
+    {% empty %}
+    <p style="padding:20px;">No subjects available.</p>
+    {% endfor %}
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 SwipeCode with AmosGodiso
+</footer>
+
+</body>
+</html>

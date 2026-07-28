@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwipeCode Notes - Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f6f7f9;
+            color: #111;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: white;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #ff5a1f;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 500;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-form input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 180px;
+        }
+
+        .search-form button {
+            padding: 8px 12px;
+            border: none;
+            background: #ff5a1f;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 70px 60px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            color: #ff5a1f;
+        }
+
+        .hero-text p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: #ff5a1f;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* FEATURES */
+        .features {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .feature i {
+            font-size: 28px;
+            color: #ff5a1f;
+            margin-bottom: 10px;
+        }
+
+        /* SUBJECTS */
+        .subjects {
+            padding: 60px;
+            background: white;
+        }
+
+        .subjects h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .btn-view {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #ff5a1f;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                padding: 40px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <div class="logo">
+        Swipe<span>Code</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'subject_list' %}">Subjects</a></li>
+
+        <li>
+            <form class="search-form" action="{% url 'search_notes' %}" method="GET">
+                <input type="text" name="q" placeholder="Search notes...">
+                <button type="submit"><i class="fa fa-search"></i></button>
+            </form>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Learn Programming <br>
+            With <span>AmosGodiso</span>
+        </h1>
+
+        <p>
+            A modern learning platform for programming notes, tutorials,
+            and downloadable PDF resources.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'subject_list' %}" class="btn-primary">Explore Notes</a>
+            <a href="{% url 'search_notes' %}" class="btn-secondary">Search Notes</a>
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <i class="fa fa-book"></i>
+                <p>Quality Notes</p>
+            </div>
+
+            <div class="feature">
+                <i class="fa fa-download"></i>
+                <p>PDF Downloads</p>
+            </div>
+
+            <div class="feature">
+                <i class="fa fa-graduation-cap"></i>
+                <p>Easy Learning</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SUBJECTS -->
+<section class="subjects">
+
+    <h2>Popular Subjects</h2>
+
+    <div class="grid">
+
+        {% for subject in subjects %}
+        <div class="card">
+
+            {% if subject.name == "HTML" %}
+                <i class="fa-brands fa-html5" style="color:#e34c26;"></i>
+            {% elif subject.name == "CSS" %}
+                <i class="fa-brands fa-css3-alt" style="color:#264de4;"></i>
+            {% elif subject.name == "JavaScript" %}
+                <i class="fa-brands fa-js" style="color:#f0db4f;"></i>
+            {% elif subject.name == "Python" %}
+                <i class="fa-brands fa-python" style="color:#3776ab;"></i>
+            {% else %}
+                <i class="fa fa-code" style="color:#ff5a1f;"></i>
+            {% endif %}
+
+            <h3>{{ subject.name }}</h3>
+
+            <a href="{% url 'subject_notes' subject.id %}" class="btn-view">
+                View Notes
+            </a>
+
+        </div>
+        {% empty %}
+        <p>No subjects found.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 SwipeCode with AmosGodiso
+</footer>
+
+</body>
+</html>
